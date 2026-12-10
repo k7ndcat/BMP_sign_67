@@ -1,4 +1,4 @@
-#include "watermark.h"
+#include "../include/watermark.h"
 #include <iostream>
 #include <stdexcept>
 

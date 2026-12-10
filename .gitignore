@@ -18,3 +18,9 @@ cmake-build-*/
 # OS files
 .DS_Store
 Thumbs.db
+# Generated files in the project root
+/build*/
+/result/
+/results/
+/compile_commands.json
+/how --*

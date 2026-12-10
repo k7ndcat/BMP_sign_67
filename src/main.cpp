@@ -1,36 +1,40 @@
 #include "arguments.h"
+#include "watermark.h"
 #include <exception>
 #include <iostream>
 #include <stdexcept>
 #include <string_view>
 
-namespace {
-void printUsage(std::ostream& out) {
-    out << "Usage: bmp_sign INPUT.bmp OUTPUT.bmp [POSITION]\n"
-        << "Positions: top-left, top-right, bottom-left, bottom-right (default)\n";
-}
-}
-
 int main(int argc, char* argv[]) {
+    const auto usage = [] {
+        std::cout << "Usage: bmp_sign INPUT.bmp OUTPUT.bmp [POSITION]\n"
+                  << "Positions: top-left, top-right, bottom-left, bottom-right (default)\n"
+                  << "Run from the project directory containing watermark.bmp.\n";
+    };
     if (argc == 2 && std::string_view(argv[1]) == "--help") {
-        printUsage(std::cout);
+        usage();
         return 0;
     }
     try {
-        const Arguments arguments = parseArguments(argc, argv);
-        validatePaths(arguments);
-        std::cout << "Arguments and paths are valid.\n"
-                  << "Input: " << arguments.input.string() << '\n'
-                  << "Output: " << arguments.output.string() << '\n'
-                  << "Position: " << positionName(arguments.position) << '\n'
-                  << "BMP processing is not connected yet; no output file was created.\n";
+        const Arguments arguments = Arguments::parse(argc, argv);
+        arguments.validatePaths();
+        ImageBMP image, watermark;
+        image.load(arguments.input.string());
+        watermark.load("watermark.bmp");
+        const ImageBMP resized = resizeWatermarkToTenPercent(image, watermark);
+        applyWatermark(image, resized, arguments.position);
+        image.save(arguments.output.string());
+        std::cout << "Saved: " << arguments.output.string() << "\n"
+                  << "Image: " << image.width << 'x' << image.height
+                  << "; watermark: " << resized.width << 'x' << resized.height
+                  << "; corner: " << Arguments::positionName(arguments.position) << '\n';
         return 0;
     } catch (const std::invalid_argument& error) {
         std::cerr << "Argument error: " << error.what() << '\n';
-        printUsage(std::cerr);
+        usage();
         return 2;
     } catch (const std::exception& error) {
-        std::cerr << "Path error: " << error.what() << '\n';
+        std::cerr << "Error: " << error.what() << '\n';
         return 1;
     }
 }

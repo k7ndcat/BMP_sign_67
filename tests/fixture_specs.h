@@ -14,11 +14,11 @@ struct Fixture {
 };
 inline constexpr std::array<Fixture, 3> fixtures{{
     {"gradient_321x181.bmp", 321, 181},
-    {"black_64x64.bmp", 64, 64},
+    {"black_97x63.bmp", 97, 63},
     {"white_121x81.bmp", 121, 81}
 }};
 
-// Test-only reader: verifies fixtures before ImageBMP is merged into main.
+// Independent test-only reader for fixture headers.
 inline std::uint32_t readLE(const std::vector<unsigned char>& bytes, std::size_t offset, int count) {
     std::uint32_t value = 0;
     for (int i = 0; i < count; ++i)

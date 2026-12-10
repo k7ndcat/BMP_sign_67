@@ -1,17 +1,16 @@
 #pragma once
-#include "position.h"
+#include "watermark.h"
 #include <filesystem>
 #include <string_view>
 
-struct Arguments {
+class Arguments {
+public:
     std::filesystem::path input;
     std::filesystem::path output;
-    Position position = Position::BottomRight;
-};
+    Corner position = Corner::BottomRight;
 
-Position parsePosition(std::string_view value);
-const char* positionName(Position position);
-// Parses syntax only; does not open or create files.
-Arguments parseArguments(int argc, const char* const argv[]);
-// Checks existing input and output paths; does not create the output.
-void validatePaths(const Arguments& arguments);
+    static Arguments parse(int argc, const char* const argv[]);
+    static Corner parsePosition(std::string_view value);
+    static const char* positionName(Corner position);
+    void validatePaths() const;
+};

@@ -1,3 +1,4 @@
 #pragma once
-
-enum class Position { TopLeft, TopRight, BottomLeft, BottomRight };
+#include "watermark.h"
+// Compatibility name; there is only one corner enumeration.
+using Position = Corner;

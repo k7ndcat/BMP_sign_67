@@ -17,39 +17,40 @@ bool hasBmpExtension(const fs::path& path) {
 }
 }
 
-Position parsePosition(std::string_view value) {
-    if (value == "top-left") return Position::TopLeft;
-    if (value == "top-right") return Position::TopRight;
-    if (value == "bottom-left") return Position::BottomLeft;
-    if (value == "bottom-right") return Position::BottomRight;
+Corner Arguments::parsePosition(std::string_view value) {
+    if (value == "top-left") return Corner::TopLeft;
+    if (value == "top-right") return Corner::TopRight;
+    if (value == "bottom-left") return Corner::BottomLeft;
+    if (value == "bottom-right") return Corner::BottomRight;
     throw std::invalid_argument("Unknown position: " + std::string(value));
 }
 
-const char* positionName(Position position) {
+const char* Arguments::positionName(Corner position) {
     switch (position) {
-        case Position::TopLeft: return "top-left";
-        case Position::TopRight: return "top-right";
-        case Position::BottomLeft: return "bottom-left";
-        case Position::BottomRight: return "bottom-right";
+        case Corner::TopLeft: return "top-left";
+        case Corner::TopRight: return "top-right";
+        case Corner::BottomLeft: return "bottom-left";
+        case Corner::BottomRight: return "bottom-right";
     }
-    throw std::invalid_argument("Invalid Position value");
+    throw std::invalid_argument("Invalid Corner value");
 }
 
-Arguments parseArguments(int argc, const char* const argv[]) {
+Arguments Arguments::parse(int argc, const char* const argv[]) {
     if (argc != 3 && argc != 4)
         throw std::invalid_argument("Expected INPUT.bmp OUTPUT.bmp [POSITION]");
     if (argv == nullptr || argv[1] == nullptr || argv[2] == nullptr ||
         std::string_view(argv[1]).empty() || std::string_view(argv[2]).empty())
         throw std::invalid_argument("Input and output paths must not be empty");
-    Arguments result{argv[1], argv[2], Position::BottomRight};
+    Arguments result{argv[1], argv[2], Corner::BottomRight};
     if (argc == 4) {
-        if (argv[3] == nullptr) throw std::invalid_argument("Position must not be empty");
+        if (argv[3] == nullptr) throw std::invalid_argument("Corner must not be empty");
         result.position = parsePosition(argv[3]);
     }
     return result;
 }
 
-void validatePaths(const Arguments& arguments) {
+void Arguments::validatePaths() const {
+    const auto& arguments = *this;
     if (arguments.input.empty() || arguments.output.empty())
         throw std::runtime_error("Input and output paths must not be empty");
     if (!hasBmpExtension(arguments.input) || !hasBmpExtension(arguments.output))

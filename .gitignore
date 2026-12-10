@@ -1,7 +1,28 @@
-build*/
-.cache/
-compile_commands.json
-.DS_Store
+# Build files
+build/
+cmake-build-*/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Compiled files
 *.o
 *.obj
 *.exe
+*.out
+*.dll
+*.so
+*.a
+
+# OS files
+.DS_Store
+Thumbs.db
+# Generated files in the project root
+/build*/
+/result/
+/results/
+/compile_commands.json
+/how --*
+
+.cache/

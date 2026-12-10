@@ -37,7 +37,7 @@ add_test(NAME watermark_unit COMMAND watermark_tests)
 
 add_executable(watermark_case tests/watermark_case.cpp)
 target_link_libraries(watermark_case PRIVATE core)
-file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/results")
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/result")
 
 # top-left — ключевой сценарий. Остальные используют ту же проверку,
 # меняются только угол и имя выходного файла.
@@ -47,7 +47,7 @@ foreach(image gradient_321x181 black_97x63 white_121x81)
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/images/${image}.bmp"
             ${corner}
             "${CMAKE_CURRENT_SOURCE_DIR}/watermark.bmp"
-            "${CMAKE_CURRENT_BINARY_DIR}/results/${image}_${corner}.bmp")
+            "${CMAKE_CURRENT_SOURCE_DIR}/result/${image}_${corner}.bmp")
         set_tests_properties(watermark_${image}_${corner} PROPERTIES LABELS watermark)
     endforeach()
 endforeach()

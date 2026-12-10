@@ -1,0 +1,10 @@
+{
+  "cmake.configureOnOpen": true,
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.configureSettings": {
+    "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+    "CMAKE_CXX_STANDARD": "17"
+  },
+  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+  "clangd.fallbackFlags": ["-std=c++17"]
+}

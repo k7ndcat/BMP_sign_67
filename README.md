@@ -11,10 +11,13 @@ BMP-изображение без сжатия и сохраняет резул�
 наложение отдельно сформированного шаблона 67. Полупрозрачность достигается
 смешиванием цветов.
 
-## Распределение задач
+## Участники и вклад
 
-- **Мария (`Kalaymaga`)** — класс BMP, чтение/запись файла, хранение пикселей и интерфейс маски. [Задача](https://github.com/k7ndcat/BMP_sign_67/issues/2).
-- **Антон (`suhAnton1934`)** — логика знака 67, размер 10% и выбор угла. [Задача](https://github.com/k7ndcat/BMP_sign_67/issues/1).
+| Участник | Часть проекта | Работа |
+|---|---|---|
+| <a href="https://github.com/Kalaymaga"><img src="https://avatars.githubusercontent.com/u/324606076?v=4&s=64" width="48" height="48" alt="Kalaymaga"></a><br>[Шушпанова Мария (@Kalaymaga)](https://github.com/Kalaymaga) | Класс ImageBMP, чтение и запись BMP, хранение пикселей и интерфейс изображения. | [PR #3](https://github.com/k7ndcat/BMP_sign_67/pull/3) — на ревью |
+| <a href="https://github.com/suhAnton1934"><img src="https://avatars.githubusercontent.com/u/324606381?v=4&s=64" width="48" height="48" alt="suhAnton1934"></a><br>[Сухарев Антон (@suhAnton1934)](https://github.com/suhAnton1934) | Логика водяного знака, размер 10% площади и размещение в четырёх углах. | [Задача #1](https://github.com/k7ndcat/BMP_sign_67/issues/1) |
 
 Интерфейс изображения и маски согласовывается совместно.
 Сдача каждой части — push в ветку `main`.
+

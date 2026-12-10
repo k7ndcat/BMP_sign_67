@@ -34,13 +34,18 @@ txt('4. Выполненная проверка','head')
 txt('Локально выполнены 20 тестов CTest и 12 отдельных запусков CLI: чёрный фон 97×63, белый фон 121×81, градиент 321×181; каждое изображение — в четырёх углах. Все проверки прошли.')
 txt('Полные BMP и журналы находятся в result/. Эта папка добавлена в .gitignore и не включается в репозиторий. Скриншоты отчёта сохранены отдельно в docs/report-assets/.','small')
 story.append(PageBreak());txt('5. Сборка и вывод команд','title');pic('console',490)
-txt('Скриншот страницы с выдержкой из реальных журналов configure.log, build.log, ctest.log и cli.log. Это представление журналов, а не снимок окна терминала.','small')
-for number,(name,title,dimensions,area) in enumerate([('black','Чёрный фон','97×63; знак 30×20','9,82%'),('white','Белый фон','121×81; знак 38×25','9,69%'),('gradient','Градиент','321×181; знак 93×62','9,92%')],2):
- story.append(PageBreak());txt(f'{number+4}. {title}: четыре угла','title');pic(name,495)
- txt(f'Результаты реальных запусков приложения, увеличенные для просмотра. Размер основы: {dimensions}. Площадь прямоугольника знака: {area} площади основы.','small')
- txt('Проверены top-left, top-right, bottom-left и bottom-right. Интеграционный тест сравнивает цвета внутри знака, неизменность пикселей снаружи, размеры и сохранение с повторным чтением.')
- if name=='gradient':
-  txt('Репозиторий: https://github.com/k7ndcat/BMP_sign_67','small')
+for name,title in [('black_97x63','Чёрный фон:'),
+                   ('white_121x81','Белый фон:'),
+                   ('gradient_321x181','Градиент:')]:
+ story.append(PageBreak())
+ txt(title,'title')
+ for corner in ['top-left','top-right','bottom-left','bottom-right']:
+  im=Image(str(a/f'{name}_{corner}.png'))
+  scale=min(450/im.imageWidth,155/im.imageHeight)
+  im.drawWidth=im.imageWidth*scale
+  im.drawHeight=im.imageHeight*scale
+  story.append(im)
+  story.append(Spacer(1,8))
 doc=SimpleDocTemplate(str(d/'report.pdf'),pagesize=A4,leftMargin=48,rightMargin=48,topMargin=40,bottomMargin=45,title='Водяной знак на BMP — отчёт',author='Шушпанова Мария; Сухарев Антон; Храпов Пётр')
 doc.build(story,onFirstPage=footer,onLaterPages=footer)
 md='''# Водяной знак на BMP
@@ -75,23 +80,38 @@ ctest --test-dir build --output-on-failure
 
 20/20 тестов CTest и 12 отдельных CLI-запусков успешно выполнены.
 Полные BMP и журналы находятся в игнорируемой `result/`.
-Скриншоты ниже сняты со страницы просмотра настоящих результатов и журналов.
 
-![Вывод команд](report-assets/console.jpg)
+![](report-assets/console.jpg)
 
-![Чёрный фон: четыре угла](report-assets/black.jpg)
+## Чёрный фон:
 
-![Белый фон: четыре угла](report-assets/white.jpg)
+![](report-assets/black_97x63_top-left.png)
 
-![Градиент: четыре угла](report-assets/gradient.jpg)
+![](report-assets/black_97x63_top-right.png)
 
-| Основа | Знак | Площадь знака |
-|---|---|---|
-| 97×63 | 30×20 | 9,82% |
-| 121×81 | 38×25 | 9,69% |
-| 321×181 | 93×62 | 9,92% |
+![](report-assets/black_97x63_bottom-left.png)
 
-Репозиторий: https://github.com/k7ndcat/BMP_sign_67.
+![](report-assets/black_97x63_bottom-right.png)
+
+## Белый фон:
+
+![](report-assets/white_121x81_top-left.png)
+
+![](report-assets/white_121x81_top-right.png)
+
+![](report-assets/white_121x81_bottom-left.png)
+
+![](report-assets/white_121x81_bottom-right.png)
+
+## Градиент:
+
+![](report-assets/gradient_321x181_top-left.png)
+
+![](report-assets/gradient_321x181_top-right.png)
+
+![](report-assets/gradient_321x181_bottom-left.png)
+
+![](report-assets/gradient_321x181_bottom-right.png)
 
 PDF пересобирается: `python3 docs/build_report.py` (установленные ReportLab и
 шрифты Arial/Courier New macOS). Иллюстрации лежат рядом в `report-assets/`.

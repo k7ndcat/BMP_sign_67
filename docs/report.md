@@ -30,23 +30,38 @@ ctest --test-dir build --output-on-failure
 
 20/20 тестов CTest и 12 отдельных CLI-запусков успешно выполнены.
 Полные BMP и журналы находятся в игнорируемой `result/`.
-Скриншоты ниже сняты со страницы просмотра настоящих результатов и журналов.
 
-![Вывод команд](report-assets/console.jpg)
+![](report-assets/console.jpg)
 
-![Чёрный фон: четыре угла](report-assets/black.jpg)
+## Чёрный фон:
 
-![Белый фон: четыре угла](report-assets/white.jpg)
+![](report-assets/black_97x63_top-left.png)
 
-![Градиент: четыре угла](report-assets/gradient.jpg)
+![](report-assets/black_97x63_top-right.png)
 
-| Основа | Знак | Площадь знака |
-|---|---|---|
-| 97×63 | 30×20 | 9,82% |
-| 121×81 | 38×25 | 9,69% |
-| 321×181 | 93×62 | 9,92% |
+![](report-assets/black_97x63_bottom-left.png)
 
-Репозиторий: https://github.com/k7ndcat/BMP_sign_67.
+![](report-assets/black_97x63_bottom-right.png)
+
+## Белый фон:
+
+![](report-assets/white_121x81_top-left.png)
+
+![](report-assets/white_121x81_top-right.png)
+
+![](report-assets/white_121x81_bottom-left.png)
+
+![](report-assets/white_121x81_bottom-right.png)
+
+## Градиент:
+
+![](report-assets/gradient_321x181_top-left.png)
+
+![](report-assets/gradient_321x181_top-right.png)
+
+![](report-assets/gradient_321x181_bottom-left.png)
+
+![](report-assets/gradient_321x181_bottom-right.png)
 
 PDF пересобирается: `python3 docs/build_report.py` (установленные ReportLab и
 шрифты Arial/Courier New macOS). Иллюстрации лежат рядом в `report-assets/`.

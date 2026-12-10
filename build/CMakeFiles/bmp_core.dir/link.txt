@@ -1,0 +1,2 @@
+/usr/bin/ar qc libbmp_core.a CMakeFiles/bmp_core.dir/src/bmp.cpp.o
+/usr/bin/ranlib libbmp_core.a

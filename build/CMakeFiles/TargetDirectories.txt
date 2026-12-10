@@ -1,0 +1,3 @@
+/mnt/c/Users/Cotlu/Desktop/ITMO/isrpo/watermark/BMP_sign_67/build/CMakeFiles/bmp_core.dir
+/mnt/c/Users/Cotlu/Desktop/ITMO/isrpo/watermark/BMP_sign_67/build/CMakeFiles/edit_cache.dir
+/mnt/c/Users/Cotlu/Desktop/ITMO/isrpo/watermark/BMP_sign_67/build/CMakeFiles/rebuild_cache.dir

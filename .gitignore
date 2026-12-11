@@ -24,3 +24,5 @@ Thumbs.db
 /results/
 /compile_commands.json
 /how --*
+
+.cache/

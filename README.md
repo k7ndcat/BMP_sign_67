@@ -30,17 +30,24 @@ CMakeLists.txt правила сборки
 - [Класс ImageBMP — Мария](docs/bmp.md).
 - [Водяной знак — Антон](docs/watermark.md).
 - [Сборка и состояние приложения](docs/cli-and-build.md).
-- [Модульные тесты](docs/test.md).
+- [Модульные и интеграционные тесты](docs/test.md).
+- [Аргументы и проверка путей](docs/arguments.md).
+- [Отчёт с результатами](docs/report.pdf) · [редактируемый текст](docs/report.md).
 
-В текущем `main` собираются библиотека и два модульных теста. Консольное
-приложение и общие интеграционные проверки подготовлены отдельно в ветке
-[`cli-arguments-and-paths`](https://github.com/k7ndcat/BMP_sign_67/tree/cli-arguments-and-paths).
-Их объединение — отдельный этап; этот коммит исправляет только структуру файлов.
+## Аргументы запуска
+
+```sh
+./build/bmp_sign INPUT.bmp OUTPUT.bmp [POSITION]
+```
+
+`INPUT.bmp` — существующий BMP; `OUTPUT.bmp` — новый файл в существующей папке.
+`POSITION`: `top-left`, `top-right`, `bottom-left`, `bottom-right` (по умолчанию).
+Запускайте из корня проекта, где находится `watermark.bmp`. Справка: `--help`.
 
 ## Быстрая проверка
 
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --parallel
+cmake -S . -B build
+cmake --build build
 ctest --test-dir build --output-on-failure
 ```

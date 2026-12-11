@@ -13,13 +13,29 @@ a=d/'report-assets'
 fonts=Path('/System/Library/Fonts/Supplemental')
 for n,f in [('Body','Arial.ttf'),('Bold','Arial Bold.ttf'),('Mono','Courier New.ttf')]:pdfmetrics.registerFont(TTFont(n,str(fonts/f)))
 styles={'text':ParagraphStyle('text',fontName='Body',fontSize=11,leading=15,spaceAfter=9),'title':ParagraphStyle('title',fontName='Bold',fontSize=20,leading=25,spaceAfter=14),'head':ParagraphStyle('head',fontName='Bold',fontSize=13,leading=17,spaceBefore=10,spaceAfter=7),'code':ParagraphStyle('code',fontName='Mono',fontSize=9,leading=12,spaceAfter=10),'small':ParagraphStyle('small',fontName='Body',fontSize=9,leading=12,spaceAfter=8)}
-W,H=A4;story=[]
+W,H=A4;story=[Spacer(1,1),PageBreak()]
 def txt(s,style='text'):story.append(Paragraph(html.escape(s),styles[style]))
 def code(s):story.append(Preformatted(s,styles['code']))
 def pic(name,width=495):
  im=Image(str(a/(name+'.jpg')));im.drawHeight=im.imageHeight*width/im.imageWidth;im.drawWidth=width;story.append(im)
+def cover(c,doc):
+ c.saveState()
+ c.setFillColor(colors.black)
+ def line(value,y,size=14,font='Body'):
+  c.setFont(font,size);c.drawCentredString(W/2,y,value)
+ line('Лабораторная работа',H-90,18,'Bold')
+ line('Инструментальные средства разработки ПО',H-125,14)
+ line('Лабораторная работа 6',H-225,16)
+ line('Водяной знак на BMP',H-260,18,'Bold')
+ line('Храпов Пётр Дмитриевич',H-375)
+ line('Сухарев Антон Евгеньевич',H-402)
+ line('Шушпанова Мария Александровна',H-429)
+ line('М3105',H-480)
+ line('Университет ИТМО',105)
+ line('2026',75)
+ c.restoreState()
 def footer(c,doc):
- c.setFont('Body',9);c.setFillColor(colors.HexColor('#64748b'));c.drawString(48,27,'BMP_sign_67 • 11.12.2026');c.drawRightString(W-48,27,str(doc.page))
+ c.setFont('Body',9);c.setFillColor(colors.HexColor('#64748b'));c.drawRightString(W-48,27,str(doc.page))
 txt('Водяной знак на BMP','title')
 txt('Отчёт по командной лабораторной работе','head')
 txt('1. Описание задачи','head')
@@ -46,9 +62,31 @@ for name,title in [('black_97x63','Чёрный фон:'),
   im.drawHeight=im.imageHeight*scale
   story.append(im)
   story.append(Spacer(1,8))
-doc=SimpleDocTemplate(str(d/'report.pdf'),pagesize=A4,leftMargin=48,rightMargin=48,topMargin=40,bottomMargin=45,title='Водяной знак на BMP — отчёт',author='Шушпанова Мария; Сухарев Антон; Храпов Пётр')
-doc.build(story,onFirstPage=footer,onLaterPages=footer)
-md='''# Водяной знак на BMP
+doc=SimpleDocTemplate(str(d/'report_final.pdf'),pagesize=A4,leftMargin=48,rightMargin=48,topMargin=40,bottomMargin=45,title='Водяной знак на BMP — отчёт',author='Шушпанова Мария; Сухарев Антон; Храпов Пётр')
+doc.build(story,onFirstPage=cover,onLaterPages=footer)
+md='''# Лабораторная работа
+
+Инструментальные средства разработки ПО
+
+Лабораторная работа 6
+
+Водяной знак на BMP
+
+Храпов Пётр Дмитриевич
+
+Сухарев Антон Евгеньевич
+
+Шушпанова Мария Александровна
+
+М3105
+
+Университет ИТМО
+
+2026
+
+---
+
+# Водяной знак на BMP
 
 Отчёт по командной лабораторной работе. Проверка: 11.12.2026.
 
@@ -118,6 +156,6 @@ PDF пересобирается: `python3 docs/build_report.py` (установ
 '''
 (d/'report.md').write_text(md)
 f=p/'README.md';s=f.read_text()
-if '(docs/report.pdf)' not in s:s+='\n- [Отчёт с результатами](docs/report.pdf) · [редактируемый текст](docs/report.md).\n'
+if '(docs/report_final.pdf)' not in s:s+='\n- [Отчёт с результатами](docs/report_final.pdf) · [редактируемый текст](docs/report.md).\n'
 f.write_text(s)
-print(d/'report.pdf')
+print(d/'report_final.pdf')

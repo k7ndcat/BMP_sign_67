@@ -32,7 +32,7 @@ CMakeLists.txt правила сборки
 - [Сборка и состояние приложения](docs/cli-and-build.md).
 - [Модульные и интеграционные тесты](docs/test.md).
 - [Аргументы и проверка путей](docs/arguments.md).
-- [Отчёт с результатами](docs/report.pdf) · [редактируемый текст](docs/report.md).
+- [Отчёт с результатами](docs/report_final.pdf) · [редактируемый текст](docs/report.md).
 
 ## Аргументы запуска
 
